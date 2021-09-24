@@ -1,16 +1,21 @@
 %global modname alembic
 
 Name:             python-alembic
-Version:          1.6.0
-Release:          1%{?dist}
+Version:          1.7.1
+Release:          3%{?dist}
 Summary:          Database migration tool for SQLAlchemy
 
 License:          MIT
 URL:              https://pypi.io/project/alembic
 Source0:          %pypi_source alembic
 
+# Alembic fails with Python 3.10.0b2 due to DeprecationWarnings treated as an error.
+# Downstream report: https://bugzilla.redhat.com/show_bug.cgi?id=1958159
+Patch1:           0001-filter-out-DeprecationWarnings.patch
+
 BuildArch:        noarch
 
+BuildRequires: openstack-macros
 BuildRequires:    help2man
 
 BuildRequires:    python3-devel
@@ -22,6 +27,9 @@ BuildRequires:    python3-mock
 BuildRequires:    python3-dateutil
 BuildRequires:    python3-editor
 BuildRequires:    python3-pytest
+%if 0%{?rhel} == 8
+BuildRequires:    python3-importlib-resources
+%endif
 
 
 %global _description\
@@ -44,11 +52,9 @@ Documentation and status of Alembic is at http://readthedocs.org/docs/alembic/
 %package -n python3-alembic
 Summary:          %summary
 
-Requires:         python3-sqlalchemy >= 1.1
-Requires:         python3-mako
-Requires:         python3-setuptools
-Requires:         python3-editor
-Requires:         python3-dateutil
+%if 0%{?rhel} == 8
+Requires:         python3-importlib-resources
+%endif
 %{?python_provide:%python_provide python3-alembic}
 
 
@@ -98,6 +104,27 @@ py.test-3
 
 
 %changelog
+* Fri Sep 17 2021 Neal Gompa <ngompa@fedoraproject.org> - 1.7.1-3
+- Drop redundant manually specified dependencies
+
+* Thu Sep 16 2021 Joel Capitao <jcapitao@redhat.com> - 1.7.1-2
+- Add the dist tag again
+
+* Mon Sep 13 2021 Joel Capitao <jcapitao@redhat.com> - 1.7.1-1
+- Update to 1.7.1. Fixes rhbz#1999176
+
+* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.6.5-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
+* Sat Jun 12 2021 Kevin Fenzi <kevin@scrye.com> - 1.6.5-1
+- Update to 1.6.5. Fixes rhbz#1964163
+
+* Fri Jun 04 2021 Python Maint <python-maint@redhat.com> - 1.6.3-2
+- Rebuilt for Python 3.10
+
+* Sat May 22 2021 Kevin Fenzi <kevin@scrye.com> - 1.6.3-1
+- Update to 1.6.3. Fixes rhbz#1957878
+
 * Tue May 04 2021 Kevin Fenzi <kevin@scrye.com> - 1.6.0-1
 - Update to 1.6.0. Fixes rhbz#1956482
 
