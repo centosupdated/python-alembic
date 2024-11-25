@@ -1,7 +1,7 @@
 
 Name:             python-alembic
-Version:          1.13.3
-Release:          2%{?dist}
+Version:          1.14.0
+Release:          1%{?dist}
 Summary:          Database migration tool for SQLAlchemy
 
 # SPDX
@@ -100,6 +100,9 @@ ln -s alembic-%{python3_version}.1 %{buildroot}%{_mandir}/man1/alembic.1
 
 
 %changelog
+* Tue Nov 05 2024 František Zatloukal <fzatlouk@redhat.com> - 1.14.0-1
+- Update to 1.14.0 (RHBZ#2323715)
+
 * Mon Sep 30 2024 František Zatloukal <fzatlouk@redhat.com> - 1.13.3-2
 - Update to 1.13.3 (RHBZ#2314233)
 
